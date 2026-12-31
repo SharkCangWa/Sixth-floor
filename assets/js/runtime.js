@@ -234,7 +234,7 @@ function exportSave(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'
 function toggleBookmark(){const r=currentRouteKey(),title=document.title;const i=state.bookmarks.findIndex(b=>b.route===r);if(i>=0){state.bookmarks.splice(i,1);toast('已取消收藏');}else{state.bookmarks.unshift({route:r,title:title,href:location.pathname});toast('已收藏本页');}save();refreshDynamicUI();}
 function renderBookmarkShell(){
   const root=document.getElementById('bookmark-root');if(!root)return;
-  root.innerHTML='<button class="bm-fab" data-action="open-bookmarks">☰ 记录 <span id="bm-count"></span></button><aside id="bm-panel" class="bm-panel bm-hidden"><div class="bm-head"><b>收藏与查档记录</b><button class="btn small" data-action="close-bm">收起</button></div><div class="bm-tabs"><button data-action="bm-tab" data-tab="recent">最近</button><button data-action="bm-tab" data-tab="bookmarks">收藏</button><button data-action="bm-tab" data-tab="notes">笔记</button></div><div id="bm-tab-body"></div></aside>';
+  root.innerHTML='<button class="bm-fab" data-action="open-bookmarks"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>记录 <span id="bm-count"></span></button><aside id="bm-panel" class="bm-panel bm-hidden"><div class="bm-head"><b>收藏与查档记录</b><button class="btn small" data-action="close-bm">收起</button></div><div class="bm-tabs"><button data-action="bm-tab" data-tab="recent">最近</button><button data-action="bm-tab" data-tab="bookmarks">收藏</button><button data-action="bm-tab" data-tab="notes">笔记</button></div><div id="bm-tab-body"></div></aside>';
   renderBmTab('recent');
 }
 function renderBmPanel(){renderBmTab('recent');}
@@ -242,7 +242,8 @@ function renderBmTab(tab){
   document.querySelectorAll('.bm-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   const body=document.getElementById('bm-tab-body');if(!body)return;
   if(tab==='bookmarks'){
-    body.innerHTML=state.bookmarks.length?state.bookmarks.slice(0,12).map(x=>'<div class="bm-item">☆ <a href="'+esc(relToRoute(x.route))+'">'+esc(x.title)+'</a></div>').join(''):'<p class="small muted">还没有收藏页面。</p>';
+    const star='<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg>';
+    body.innerHTML=state.bookmarks.length?state.bookmarks.slice(0,12).map(x=>'<div class="bm-item">'+star+' <a href="'+esc(relToRoute(x.route))+'">'+esc(x.title)+'</a></div>').join(''):'<p class="small muted">还没有收藏页面。</p>';
   }else if(tab==='recent'){
     body.innerHTML='<h4>最近打开</h4>'+state.visited.slice(0,10).map(x=>'<div class="bm-item"><a href="'+esc(relToRoute(x.route))+'">'+esc(x.title)+'</a></div>').join('');
   }else if(tab==='notes'){

@@ -7,6 +7,14 @@ a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;height:auto}
 .emblem-img{display:block;flex:none;object-fit:contain}
+.ui-icon{width:20px;height:20px;display:inline-block;vertical-align:middle;flex:none}
+.ico .ui-icon{width:20px;height:20px}
+.inline-ico{width:16px;height:16px;margin-right:4px}
+.file-row .ui-icon{width:18px;height:18px;vertical-align:-3px;margin-right:4px;color:#52708a}
+.play-glyph{width:22px;height:22px;vertical-align:-4px;margin-right:5px}
+.cover-ico .ui-icon{width:32px;height:32px}
+.bm-fab .ui-icon{width:18px;height:18px;vertical-align:-4px;margin-right:4px}
+.bm-item .ui-icon{width:15px;height:15px;color:#d99b18;vertical-align:-2px;margin-right:4px}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .page-main{min-height:66vh;padding-bottom:70px}

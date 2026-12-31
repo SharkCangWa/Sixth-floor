@@ -4,7 +4,7 @@ body{background:#eef2f6;color:#1f2d3a}
 .gov-top .gov-inner{display:flex;justify-content:space-between;gap:14px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}.gov-util a{color:#eaf5ff;text-decoration:none}.gov-util a:hover{text-decoration:underline}
 .gov-head{background:linear-gradient(120deg,#0f4c81,#1d6aa8);color:#fff}.gov-head-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:20px;padding-bottom:20px}
 .gov-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}.gov-brand:hover{text-decoration:none}
-.gov-seal{width:58px;height:58px;flex:none;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font:bold 28px SimSun,serif;background:#0c3c68;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.gov-seal{width:58px;height:58px;flex:none;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font:bold 28px SimSun,serif;background:#0c3c68;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}.gov-seal .ui-icon{width:30px;height:30px}
 .gov-brand img.gov-seal{width:64px;height:64px;display:block;border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.2))}
 .gov-foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;font-size:13px;letter-spacing:2px;color:#e4eef8}.gov-foot-brand img{width:26px;height:26px}
 .gov-brand b{display:block;font-size:28px;letter-spacing:2px;line-height:1.25}.gov-brand small{display:block;font-size:11px;letter-spacing:1.2px;opacity:.82;margin-top:3px}
@@ -28,7 +28,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 70px}
 .gov-foot{background:#0c3d68;color:#c7dcee;font-size:13px;padding:22px 0;margin-top:20px;line-height:1.95}.gov-foot a{color:#dcecf9;text-decoration:none}.gov-foot-links{margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px}
 .foot-ops{font-size:12px;opacity:.9;margin-top:6px;color:#7d8b98}
 .old-video{background:#dfe6ec;border:1px dashed #9fb2c2;border-radius:6px;padding:26px 18px;text-align:center;color:#44586a;margin:14px 0;font-size:14px}.old-video b{display:block;font-size:16px;margin-bottom:6px;color:#2f4a60}
-@media(max-width:820px){.gov-grid,.gov-grid3{grid-template-columns:1fr}.gov-quick{grid-template-columns:repeat(2,1fr)}.gov-stat{grid-template-columns:repeat(2,1fr)}.gov-head-row{flex-wrap:wrap}.gov-search{width:100%}.gov-brand b{font-size:22px}.gov-brand small{font-size:10px}.gov-seal{width:48px;height:48px}.gov-brand img.gov-seal{width:50px;height:50px}body[data-site="chxy"] .gov-brand b{font-size:18px;letter-spacing:0}body[data-site="chxy"] .gov-brand small{font-size:9px;letter-spacing:.6px}.gov-nav a{padding:9px 11px;font-size:14px}}
+@media(max-width:820px){.gov-grid,.gov-grid3{grid-template-columns:1fr}.gov-quick{grid-template-columns:repeat(2,1fr)}.gov-stat{grid-template-columns:repeat(2,1fr)}.gov-head-row{flex-wrap:wrap}.gov-search{width:100%}.gov-brand b{font-size:22px}.gov-brand small{font-size:10px}.gov-seal{width:48px;height:48px}.gov-seal .ui-icon{width:25px;height:25px}.gov-brand img.gov-seal{width:50px;height:50px}body[data-site="chxy"] .gov-brand b{font-size:18px;letter-spacing:0}body[data-site="chxy"] .gov-brand small{font-size:9px;letter-spacing:.6px}.gov-nav a{padding:9px 11px;font-size:14px}}
 /* ---- v2.0 official portal / college / info-disclosure ---- */
 body[data-route^="xxgk/"] .gov-brand b{font-size:24px;letter-spacing:1px}
 body[data-route^="xxgk/"] .gov-head{background:linear-gradient(120deg,#7b1d20,#a8322f)}
