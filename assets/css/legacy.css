@@ -1,0 +1,13 @@
+
+body{background:#eceff3;color:#222;font-family:SimSun,"宋体","Noto Serif CJK SC",serif;font-size:14px}
+a{color:#003399;text-decoration:none}a:visited{color:#660099}a:hover{text-decoration:underline;color:#cc0000}
+.legacy-inner{width:1000px;max-width:100%;margin:0 auto;padding:0 12px}.legacy-top{background:#e6eef8;border-bottom:1px solid #b7cce4;color:#345;font-size:12px}.legacy-top .legacy-inner{padding-top:5px;padding-bottom:5px}
+.legacy-banner{background:linear-gradient(#1c5da1,#2d73b7);color:white;border-bottom:4px solid #f2c14e}.banner-flex{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}.school-badge{width:76px;height:76px;flex:none;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}.legacy-banner h1{color:white;margin:0;font-size:32px;letter-spacing:6px;font-family:SimSun,serif}.legacy-banner p{margin:3px 0;color:#e1edf8}.banner-links{margin-left:auto}.banner-links a{color:white;font-size:14px;margin-left:14px}
+.page-main{width:1000px;max-width:100%;margin:12px auto;background:white;border:1px solid #c8d2dd;padding:22px 26px;min-height:520px}
+.legacy-crumb{font-size:12px;border-bottom:1px solid #e5e9ee;padding-bottom:8px;margin-bottom:16px;color:#666}
+.legacy-news-list{list-style:none;padding:0}.legacy-news-list li{padding:6px 2px;border-bottom:1px dotted #ccc}.legacy-news-list span{float:right;color:#666;font-family:Arial,sans-serif;font-size:12px}
+.legacy-columns{display:grid;grid-template-columns:2fr 1fr;gap:24px}.legacy-box{border:1px solid #bdd0e5;margin-bottom:14px}.legacy-box h3{background:#edf4fc;color:#174f8d;font-size:16px;margin:0;padding:8px 10px;border-bottom:1px solid #c6d8eb}
+.legacy-box-body{padding:10px 14px}.legacy-article h1{text-align:center;font-size:25px;color:#111;margin:18px 0 8px}.article-meta{text-align:center;color:#666;font-size:12px;border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:20px}.article-body{font-size:16px;line-height:2;text-indent:2em}.article-body p{margin:14px 0}
+.legacy-footer{background:#dfe8f3;text-align:center;padding:22px;font-size:12px;color:#52657a;border-top:2px solid #b8cae0}
+.blog-wrap{width:980px;max-width:100%;margin:12px auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}.blog-post,.blog-side{background:#fff;border:1px solid #d7dce2;padding:20px}.blog-title{font-size:25px;color:#2e536e;border-bottom:1px solid #ddd;padding-bottom:10px}
+@media(max-width:1020px){.legacy-inner,.page-main,.blog-wrap{width:auto;margin-left:8px;margin-right:8px}.legacy-columns,.blog-wrap{grid-template-columns:1fr}.banner-links{display:none}}

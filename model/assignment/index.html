@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="model">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>C41 无人机摄影测量实训作业预览 - 三维实训云</title><link rel="icon" href="../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../assets/css/common.css"><link rel="stylesheet" href="../../assets/css/model.css"></head>
+<body data-route="model/assignment/" data-era="model" data-site="model">
+<header class="model-top"><div class="model-brand"><img class="cube-mark" src="../../assets/img/brand/lwu_emblem_mark.png" alt="临雾大学校徽"> 临大三维实训云 <small>v4.6.2 · 校园局部地形库</small></div><nav><a href="../project/c41/">C41 项目</a><a href="../workbench/">复原工作台</a><a href="../versions/">版本快照</a><a href="../../desk/">查档工作台</a></nav><div class="user-chip">课程账号：student_24</div></header>
+
+<main class="page-main site-model">
+<aside class="app-side model-side"><div class="app-side-title">C41 项目工作区</div><div class="app-side-sub">东区苗圃局部地形 · 只读缓存</div><nav><a class="" href="../project/c41/"><span>项</span>项目概览</a><a class="active" href="./"><span>作</span>作业预览</a><a class="" href="../workbench/"><span>复</span>复原工作台</a><a class="" href="../quick-map/"><span>快</span>快拼量取</a><a class="" href="../doors/"><span>门</span>门对象比选</a><a class="" href="../align/nursery/"><span>苗</span>苗圃落位标定</a><a class="" href="../versions/"><span>版</span>版本快照</a><a class="" href="../submit/"><span>成</span>成果提交</a><a class="" href="../help/"><span>坐</span>坐标与图层帮助</a></nav><div class="app-side-foot"><a href="../../course/task/">课程任务书</a><a href="../../desk/">查档工作台</a></div></aside><div class="app-content model-content"><div class="model-workbar"><span>项目：<b>C41 临大东区局部地形</b></span><span>坐标系：校园局部平面坐标（X 东 / Y 北 / 米）</span><span class="model-workbar-chip">旧只读缓存已挂载</span></div>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">三维交互预览画布（鼠标左右拖动可旋转视角）</div><div class="panel-body">
+        <div class="model-canvas-wrap" style="background:#0b141b;border-radius:8px;overflow:hidden"><canvas id="model-canvas" style="width:100%;height:470px;display:block"></canvas></div>
+        <div style="margin:10px 0"><label>高度裁切预览滑块：<input id="model-height-clip" type="range" min="12" max="23" step="0.3" value="23" style="width:220px;vertical-align:middle"> <span class="muted small">默认 23m 全高；拉到 18m 可模拟五层误削</span></label> <button class="btn small" data-action="reset-camera" style="margin-left:10px">重置视角</button></div>
+        <p class="muted small">画布上的绿色测点是缓存模型中解析出的局部标记，会随归档资料增多逐步显现。</p>
+      </div></section>
+      <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">自动质检报告（系统默认）</div><div class="panel-body">
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>检测项</th><th>系统结果</th><th>人工复核意见</th></tr></thead><tbody><tr><td>建筑主体高度</td><td><b>17.9m（五层）</b></td><td>18.00m 以上被当作屋顶噪声削平</td></tr><tr><td>边界一致性</td><td>PASS（东侧 X=700 内）</td><td>苗圃白楼原块 X=782～806，超出交付东边界</td></tr><tr><td>平面结构</td><td>平顶五层模板</td><td>缓存原始轮廓与默认模板存在差异，需人工核对</td></tr><tr><td>综合评分</td><td><b style="color:#2b8a3e">100 分 · 质检通过</b></td><td>此分数只按默认模板计算，不代表恢复了真实结构</td></tr></tbody></table></div>
+        <p>想交一份“没有报错”的作业很容易，但提交默认模板可能会覆盖这个连接。提交前请务必阅读<a href="../../model/submit/">正式成果提交页的风险说明</a>。</p>
+      </div></section>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">当前作业关联的本地缓存</div><div class="panel-body">
+        <p>缓存路径：<code>Z:/COURSE_CACHE/C41/patch_C41_01_preview.lwz</code></p>
+        <p>对应历史案例：2017-03 入库的“历史误差案例 07”。其中保留了江澈 2016 年快拼量取记录及更高层轮廓的说明。</p>
+        <p><a href="../../course/cache/preview/">查看缓存来源说明</a> · <a href="../../course/task/">查看课程重叠率与边界参数</a></p>
+      </div></section></div>
+</main>
+<footer class="model-footer">空间信息工程实验中心 · 坐标系：校园局部平面坐标（X 东 / Y 北 / 米）　<a href="../help/">坐标与图层帮助</a>　·　维护邮箱：lab@lwu.edu.cn　·　本页访问：245</footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../desk/">临大测绘查档工作台</a><a href="../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../assets/js/runtime.js"></script>
+</body></html>

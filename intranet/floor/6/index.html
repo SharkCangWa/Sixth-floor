@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="intranet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>六楼走廊与照明配电箱 - 白楼内部信息服务</title><link rel="icon" href="../../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../../assets/css/common.css"><link rel="stylesheet" href="../../../assets/css/intranet.css"></head>
+<body data-route="intranet/floor/6/" data-era="intranet" data-site="intranet">
+<div class="fluoro-bar"></div><header class="intranet-head"><div class="in-site"><img class="in-emblem" src="../../../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽">临雾大学教学与后勤内部信息服务</div><div class="in-sub">旧内网节点 LWVC-SURVEY　|　当前连接位置：<b>未登记走廊</b>　|　页面样式版本 2016.4</div></header>
+
+<main class="page-main site-intranet">
+
+      <div class="in-floor-head"><h1>六楼走廊（Floor 6 · 地面标高 18.00m）</h1><p class="muted small"><a href="../../../intranet/floor/5/">← 五楼走廊</a> · <a href="../../../intranet/archive/">进入 602 资料室 →</a></p></div>
+      <figure class="photo-figure"><img src="../../../assets/img/corridor_bright.jpg" alt="六楼常亮日光灯走廊" class="zoomable" loading="lazy"><figcaption>六楼走廊：每隔六米一盏灯，从楼梯口一直亮到尽头，从来没有暗过</figcaption></figure>
+      <div class="card-box" style="padding:16px;margin-bottom:14px"><h3>六楼公共照明回路箱</h3>
+      <p>配电箱铭牌：“<b>6F PUBLIC LIGHTING LOOP</b>　非独立外市电供电 / 模型连接期间常励磁”。箱门内侧贴着手写的操作说明，字迹已经发黄：</p>
+      <p class="notice warn">“拉总闸只能断电 3 秒，灯还会亮。我去内网报过修了，让他们派个人来看一下灯为什么关不掉，门为什么打不开。工单号我自己留着了。”</p>
+      <p><button class="btn" type="button" id="f6-breaker">拉下六楼照明总闸</button> <span id="f6-brk-msg" class="small muted" style="margin-left:8px"></span></p>
+      <script>(function(){var b=document.getElementById('f6-breaker'),m=document.getElementById('f6-brk-msg');b.onclick=function(){document.body.classList.add('lights-out');document.body.style.filter='brightness(0.25)';m.textContent='3…2…1…回路重新励磁，灯又亮了。';setTimeout(function(){document.body.style.filter='';m.textContent='总闸无法复位照明。这条回路连着空间连接，得从模型门位解决。';},2500);};})();</script>
+      </div>
+      <p><a href="../../../intranet/lighting/">查看照明回路运行日志（解释报修单原文）</a> · <a href="../../../intranet/journal/">阅读江澈在楼里留下的手记残页</a></p>
+    
+</main>
+<footer class="intranet-footer">临雾大学网络与教育技术中心　·　本页面来自旧内网缓存　·　<a href="../../gate/">返回一层入口</a>　·　<a href="../../../hq/workorder/BX-20161017-031/">故障报修查询</a></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../../desk/">临大测绘查档工作台</a><a href="../../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../../assets/js/runtime.js"></script>
+</body></html>

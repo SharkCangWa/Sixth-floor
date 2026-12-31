@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="modern">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>本地预览缓存详情 - 课程资料归档</title><link rel="icon" href="../../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../../assets/css/common.css"><link rel="stylesheet" href="../../../assets/css/modern.css"></head>
+<body data-route="course/cache/preview/" data-era="modern" data-site="course">
+<div class="course-top"><div class="course-wrap"><span>临雾大学教务管理系统 · 本科教学课程云</span><span>2026 秋季学期　|　教学周第 8 周</span></div></div>
+        <header class="course-head"><div class="course-wrap course-row"><a class="course-logo" href="../../"><img class="course-mark" src="../../../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽"><span><b>本科教学课程云</b><small>UNDERGRADUATE COURSE CLOUD</small></span></a>
+        <nav class="course-nav"><a href="../../">课程首页</a><a href="../../task/">实训任务</a><a href="../../files/">附件中心</a><a href="../../error-lib/">错误案例库</a><a href="../../read-only/">只读资料库</a><a href="../../handover/">成果交接</a><a href="../../portal/2016/">2016 镜像</a></nav></div></header>
+
+<main class="page-main site-course">
+
+      <div class="crumb" style="margin:0 0 12px;font-size:13px;color:#667">当前位置：<a href="../../../course/read-only/">老课程只读库</a> &gt; <a href="../../../course/error-lib/">错误案例库</a> &gt; 预览缓存 07</div>
+      <div class="notice info"><b>本地预览缓存详情（只读）。</b>仅阅读本页不会自动计入核查资料；请按资料提示完成核对并存入核查资料。</div>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">缓存来源与恢复经过</div><div class="panel-body">
+        <p>文件路径：<code>case07/cache_local/patch_C41_01_preview.lwz</code>（本地只读镜像）</p>
+        <p>缓存来源：2016-11-18 家属再次到校追问进展，周叙白检查数据目录时发现交付与隔离清理后的模型不全，于是从自己的工作笔记本“本地预览缓存”目录中拷出一份低精度局部模型副本。这份副本没经过 11 月 16 日的隔离缓存清理，因此保留了苗圃位置更高的建筑体量。</p>
+        <p>2017 年 3 月，这份副本被命名为“历史误差案例 07”，用于课堂教学时作为“异常层高/边界噪声案例”保存。它并不是整栋楼凭空生成的假模型，而是真实空间结构在数据中的一个局部映射。</p>
+        <figure class="photo-figure"><img src="../../../assets/img/model_compare.jpg" alt="左：五层自动平滑模型，右：缓存原轮廓六层体量" class="zoomable" loading="lazy"><figcaption>自动五层模板（左）与本地预览缓存原轮廓（右）对比</figcaption></figure>
+      </div></section>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">结构恢复参数</div><div class="panel-body">
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>高度对象</th><th>标高（米）</th><th>说明</th></tr></thead><tbody><tr><td>一楼地面</td><td>0.00</td><td>一层门厅地坪</td></tr><tr><td>五楼地面</td><td>14.40</td><td>四层 3.6m 层高</td></tr><tr><td>五楼屋面／六楼地面</td><td>18.00</td><td><b>不是</b>建筑最顶主体屋面</td></tr><tr><td>六层屋面结构</td><td><b>21.60</b></td><td>缓存轮廓记录的主体结构顶标高</td></tr><tr><td>女儿墙顶</td><td>22.40</td><td>屋面以上 0.80m 女儿墙</td></tr></tbody></table></div>
+        <figure class="photo-figure"><img src="../../../assets/img/height_diagram.png" alt="层高标高推导图：18.00 与 21.60" class="zoomable" loading="lazy"><figcaption>层高 3.6m 与误削阈值示意</figcaption></figure>
+        <a href="../../../course/structure/">进入层高核对页</a> · <a href="../../../model/workbench/">在复原工作台查看模型变化</a>
+      </div></section>
+</main>
+<footer class="course-foot"><div class="course-wrap">主办：临雾大学教务处　·　技术支持：网络与教育技术中心　·　课程服务邮箱：kc@lwu.edu.cn<br>建议使用桌面浏览器访问三维预览功能　·　临ICP备06002371号　·　本页访问 4173　·　最后更新 2026-10-16</div></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../../desk/">临大测绘查档工作台</a><a href="../../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../../assets/js/runtime.js"></script>
+</body></html>

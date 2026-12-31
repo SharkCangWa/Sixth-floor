@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="modern">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>历史工单公开查询 - 后勤服务大厅</title><link rel="icon" href="../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../assets/css/common.css"><link rel="stylesheet" href="../../assets/css/modern.css"></head>
+<body data-route="hq/workorder/" data-era="modern" data-site="hq">
+<div class="hq-top"><div class="hq-wrap"><span>临雾大学后勤集团 · 综合服务门户</span><span class="hq-top-r"><a href="../public-board/">后勤公开栏</a>　|　<a href="../help/">报修帮助</a>　|　24 小时值班内线 6009</span></div></div>
+        <header class="hq-head"><div class="hq-wrap hq-row"><a class="hq-logo" href="../"><img class="hq-mark" src="../../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽"><span><b>后勤服务大厅</b><small>LOGISTICS SERVICE HALL · LINWU UNIVERSITY</small></span></a>
+        <nav class="hq-nav"><a href="../">大厅首页</a><a href="../help/">报修指南</a><a href="./">工单查询</a><a href="../annual-reviews/">年度复核</a><a href="../key-ledger/">场地管理</a><a href="../fieldbook/">外业手簿</a><a href="../public-board/">公开栏</a></nav></div></header>
+
+<main class="page-main site-hq">
+
+          <div class="crumb" style="margin:0 0 12px;font-size:13px;color:#667">当前位置：<a href="../../hq/">后勤服务大厅</a> &gt; 历史工单公开查询</div>
+          <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">按单号查询工单</div><div class="panel-body">
+            <p class="muted">请输入完整工单号，格式 BX-YYYYMMDD-NNN。若手里只有日期与流水号，请按帮助页规则拼接完整单号。</p>
+            <form id="wo-form"><div class="input-row" style="display:flex;gap:8px"><input id="wo-input" placeholder="BX-YYYYMMDD-NNN" style="flex:1;padding:10px;border:1px solid #999;border-radius:6px"><button class="btn primary" type="submit">查询</button></div></form>
+            <div id="wo-msg" style="margin-top:8px"></div>
+            <script>(function(){var form=document.getElementById('wo-form'),inp=document.getElementById('wo-input'),msg=document.getElementById('wo-msg');var known={"BX-20261012-008": "第一食堂二楼热水龙头漏水", "BX-20261013-019": "七栋宿舍楼西侧声控路灯不亮", "BX-20160922-014": "实训楼三楼窗帘轨道脱落", "BX-20260521-003": "体育馆西门饮水机漏水", "BX-20250802-027": "四教学楼走廊插座松动（历史普通单）", "BX-20160402-019": "学生宿舍阳台灯管启辉器故障"};known['BX-20261016-104']='历史工单年度复核提醒（2026 年）';known['BX-20161017-031']='2016 年原工单';form.onsubmit=function(e){e.preventDefault();var raw=inp.value.trim().toUpperCase();var m=raw.match(/^BX-?(\d{8})-?(\d{3})$/);var code=m?('BX-'+m[1]+'-'+m[2]):raw;if(known[code]){msg.innerHTML='查询成功，正在前往工单详情页……';location.href=''+code+'/';}else{msg.innerHTML='<div class="notice warn">未找到匹配单号。请检查 BX、8 位日期与 3 位流水是否齐全。</div>';}return false;};})();</script>
+          </div></section>
+          <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">公开普通工单示例（已脱敏）</div><div class="panel-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>工单号</th><th>故障简述</th><th>状态</th><th>创建时间</th></tr></thead><tbody><tr><td><a href="../../hq/workorder/BX-20261012-008/">BX-20261012-008</a></td><td>第一食堂二楼热水龙头漏水</td><td>已完工</td><td>2026-10-12 08:22</td></tr><tr><td><a href="../../hq/workorder/BX-20261013-019/">BX-20261013-019</a></td><td>七栋宿舍楼西侧声控路灯不亮</td><td>已完工</td><td>2026-10-13 19:05</td></tr><tr><td><a href="../../hq/workorder/BX-20160922-014/">BX-20160922-014</a></td><td>实训楼三楼窗帘轨道脱落</td><td>已完工</td><td>2016-09-22 10:41</td></tr><tr><td><a href="../../hq/workorder/BX-20260521-003/">BX-20260521-003</a></td><td>体育馆西门饮水机漏水</td><td>已完工</td><td>2026-05-21 07:50</td></tr><tr><td><a href="../../hq/workorder/BX-20250802-027/">BX-20250802-027</a></td><td>四教学楼走廊插座松动（历史普通单）</td><td>已完工</td><td>2025-08-02 14:12</td></tr><tr><td><a href="../../hq/workorder/BX-20160402-019/">BX-20160402-019</a></td><td>学生宿舍阳台灯管启辉器故障</td><td>已完工</td><td>2016-04-02 19:18</td></tr></tbody></table></div></div></section>
+          <div class="card-box"><a href="../../hq/workorder/BX-20261016-104/">今晚弹出的提醒单 BX-20261016-104</a></div>
+</main>
+<footer class="hq-foot"><div class="hq-wrap"><div>临雾大学后勤集团 · 后勤服务大厅　地址：临雾市高教园区学府路 88 号　24 小时值班内线：6009</div><div>服务监督邮箱：hq@lwu.edu.cn　·　临ICP备06002371号　·　总访问量 03,421,878　·　本页访问 5200　·　最后更新 2026-10-16</div></div></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../desk/">临大测绘查档工作台</a><a href="../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../assets/js/runtime.js"></script>
+</body></html>

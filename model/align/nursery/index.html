@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="model">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>苗圃落位标定 - 三维实训云</title><link rel="icon" href="../../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../../assets/css/common.css"><link rel="stylesheet" href="../../../assets/css/model.css"></head>
+<body data-route="model/align/nursery/" data-era="model" data-site="model">
+<header class="model-top"><div class="model-brand"><img class="cube-mark" src="../../../assets/img/brand/lwu_emblem_mark.png" alt="临雾大学校徽"> 临大三维实训云 <small>v4.6.2 · 校园局部地形库</small></div><nav><a href="../../project/c41/">C41 项目</a><a href="../../workbench/">复原工作台</a><a href="../../versions/">版本快照</a><a href="../../../desk/">查档工作台</a></nav><div class="user-chip">课程账号：student_24</div></header>
+
+<main class="page-main site-model">
+<aside class="app-side model-side"><div class="app-side-title">C41 项目工作区</div><div class="app-side-sub">东区苗圃局部地形 · 只读缓存</div><nav><a class="" href="../../project/c41/"><span>项</span>项目概览</a><a class="" href="../../assignment/"><span>作</span>作业预览</a><a class="" href="../../workbench/"><span>复</span>复原工作台</a><a class="" href="../../quick-map/"><span>快</span>快拼量取</a><a class="" href="../../doors/"><span>门</span>门对象比选</a><a class="active" href="./"><span>苗</span>苗圃落位标定</a><a class="" href="../../versions/"><span>版</span>版本快照</a><a class="" href="../../submit/"><span>成</span>成果提交</a><a class="" href="../../help/"><span>坐</span>坐标与图层帮助</a></nav><div class="app-side-foot"><a href="../../../course/task/">课程任务书</a><a href="../../../desk/">查档工作台</a></div></aside><div class="app-content model-content"><div class="model-workbar"><span>项目：<b>C41 临大东区局部地形</b></span><span>坐标系：校园局部平面坐标（X 东 / Y 北 / 米）</span><span class="model-workbar-chip">旧只读缓存已挂载</span></div>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">苗圃局部坐标标定</div><div class="panel-body">
+        <p>参照此前核对过的旧西门位置、门内直通道走向及现实控制桩资料，将门接口标定到苗圃内的可通行空地。</p>
+      </div></section>
+      <div class="two-col" style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px">
+      <div class="card-box"><h3>苗圃局部坐标标定图（点击地图可直接填入坐标）</h3><canvas id="map-canvas" width="680" height="540" style="width:100%;height:auto;border:1px solid #9bb;cursor:crosshair;border-radius:6px"></canvas><p class="muted small">灰色粗线为东围墙（X=700），缺口处是旧西门；蓝色虚线框为白楼原分块范围。标定时请把落点放在现实可通行位置。</p></div>
+      <div class="card-box"><h3>标定参数输入</h3>
+        <div class="form-row" style="margin-bottom:10px"><label>门中心 X 坐标（东向，米）</label><input id="coord-x" type="number" value="" style="width:100%;padding:8px;margin-top:4px"></div>
+        <div class="form-row" style="margin-bottom:10px"><label>门中心 Y 坐标（北向，米）</label><input id="coord-y" type="number" value="" style="width:100%;padding:8px;margin-top:4px"></div>
+        <div class="form-row" style="margin-bottom:10px"><label>要标定的门对象</label><select id="door-object" style="width:100%;padding:8px;margin-top:4px"><option value="DOOR-W-02">DOOR-W-02</option><option value="DOOR-W-01">DOOR-W-01</option><option value="DOOR-W-03">DOOR-W-03</option><option value="DOOR-E-04">DOOR-E-04</option></select></div>
+        <div class="form-row" style="margin-bottom:10px"><label>门稳定后如何写入平台图层</label><select id="record-mode" style="width:100%;padding:8px;margin-top:4px"><option value="merge">并入正式地形成果</option><option value="personal" id="mode-personal">保存为公开实训平台个人图层</option></select><div class="small muted" style="margin-top:4px">个人图层归档需完成全部资料核对后可选。</div></div>
+        <button type="button" class="btn primary" data-action="preview-door" style="width:100%">执行落位预览与接口校准</button>
+        <div id="align-result" style="margin-top:12px"></div>
+      </div></div>
+    </div>
+</main>
+<footer class="model-footer">空间信息工程实验中心 · 坐标系：校园局部平面坐标（X 东 / Y 北 / 米）　<a href="../../help/">坐标与图层帮助</a>　·　维护邮箱：lab@lwu.edu.cn　·　本页访问：378</footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../../desk/">临大测绘查档工作台</a><a href="../../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../../assets/js/runtime.js"></script>
+</body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · 页面找不到 - 临雾大学校园网</title>
+<style>
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#eef2f6;color:#23303d;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.box{max-width:560px;margin:24px;background:#fff;border:1px solid #d5dfe8;border-radius:8px;padding:30px 32px;box-shadow:0 4px 16px rgba(20,40,60,.08)}
+.code{font-size:54px;font-weight:bold;color:#2b6cb0;line-height:1;letter-spacing:2px}
+h1{font-size:21px;margin:12px 0 8px}
+p{line-height:1.9;color:#4a5a6a;font-size:14px}
+.muted{color:#8a97a5;font-size:12px;margin-top:16px}
+.links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-block;padding:8px 16px;border-radius:4px;background:#2b6cb0;color:#fff;text-decoration:none;font-size:14px}
+.links a.ghost{background:#eef3f8;color:#2b6cb0;border:1px solid #c7d8ea}
+.links a:hover{opacity:.88}
+</style></head><body>
+<div class="box">
+  <div class="code">404</div>
+  <h1>很抱歉，您访问的页面不存在</h1>
+  <p>该页面可能已经被删除、更名，或者已随学校网站改版迁移到了历史归档中。请检查网址是否输入有误，或通过以下入口继续浏览。</p>
+  <div class="links">
+    <a data-root="">返回首页</a>
+    <a data-root="search/" class="ghost">临雾搜 · 站内检索</a>
+    <a data-root="wall/" class="ghost">校园墙</a>
+    <a data-root="www/2016/" class="ghost">2016 网站镜像</a>
+  </div>
+  <div class="muted">临雾大学网络与教育技术中心 · 如为校内业务链接失效，请联系网站运维邮箱 webmaster@lwu.edu.cn</div>
+</div>
+<script>
+(function(){
+  var path=location.pathname, dirs=path.split('/').filter(Boolean), cand=[];
+  if(dirs.length && /[.][a-z0-9]+$/i.test(dirs[dirs.length-1])) dirs.pop();
+  for(var i=dirs.length;i>=0;i--){cand.push('/'+dirs.slice(0,i).join('/')+(i?'/':''));}
+  function fix(root){
+    var as=document.querySelectorAll('[data-root]');
+    for(var k=0;k<as.length;k++){as[k].setAttribute('href', root + as[k].getAttribute('data-root'));}
+  }
+  (async function(){
+    for(var j=0;j<cand.length;j++){
+      try{var r=await fetch(cand[j]+'assets/js/runtime.js',{method:'HEAD'}); if(r.ok){fix(cand[j]);return;}}catch(e){}
+    }
+    fix('/');
+  })();
+})();
+</script>
+</body></html>

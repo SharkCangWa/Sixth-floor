@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="modern">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>临大测绘查档工作台 - 本机查档记录</title><link rel="icon" href="../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../assets/css/common.css"><link rel="stylesheet" href="../assets/css/modern.css"><meta name="robots" content="noindex,follow"></head>
+<body data-route="desk/" data-era="modern" data-site="desk">
+<header class="desk-head"><div class="desk-wrap"><a class="desk-logo" href="./"><img class="desk-mark" src="../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽"><span><b>临大测绘查档工作台</b><small>SURVEY RECORDS &amp; EVIDENCE DESK</small></span></a>
+        <nav class="desk-nav"><a href="./">工作台首页</a><a href="bookmarks/">收藏与查档记录</a><a href="../model/workbench/">复原工作台</a><a href="../mapping/">项目协作网</a></nav><div class="desk-user">本机记录</div></div></header>
+
+<main class="page-main site-desk">
+
+      <div class="desk-home-head">
+        <div><h1>临大测绘查档工作台</h1><div class="muted small">本机记录 · 当前查档称呼 <b data-fill-player>同学</b> · 记录只保存在这台设备上</div></div>
+        <div class="desk-user-strip"><span>状态：本机离线工作区</span><span>最近核对记录自动保存</span></div>
+      </div>
+      <div data-desk-root>
+      <div class="desk-kpi-grid">
+        <div class="desk-kpi"><span>核对记录</span><b data-desk-core-count>0/3</b><em>结构 / 外墙 / 原门</em></div>
+        <div class="desk-kpi"><span>核查资料</span><b data-desk-material-count>0/6</b><em>A—F 入卷数</em></div>
+        <div class="desk-kpi"><span>补充资料存档</span><b data-desk-annex-count>0/3</b><em>附卷材料</em></div>
+        <div class="desk-kpi"><span>本机回执</span><b data-record-count>0 条</b><em>已保存的处理回执</em></div>
+      </div>
+      <div class="desk-app">
+        <aside class="desk-side">
+          <div class="desk-side-title">查档导航</div>
+          <a href="#desk-next">当前复核事项</a>
+          <a href="#desk-materials">核查资料（A—F）</a>
+          <a href="#desk-annex">补充资料存档</a>
+          <a href="#desk-records">本机记录与回执</a>
+          <a href="#desk-reviews">补充复核纪要</a>
+          <a href="#desk-help">数字含义说明</a>
+          <a href="#desk-cache">缓存与存档边界</a>
+          <a href="#desk-settings">个人设置</a>
+          <div class="desk-side-title" style="margin-top:14px">相关平台</div>
+          <a href="../model/workbench/">三维复原工作台</a>
+          <a href="../model/align/nursery/">苗圃落位标定</a>
+          <a href="../mapping/">项目协作平台</a>
+          <a href="../desk/bookmarks/">收藏与查档记录</a>
+        </aside>
+        <div class="desk-main">
+          <div class="desk-next-card" id="desk-next">
+            <div class="section-head" style="margin:0 0 8px"><h2>当前复核事项</h2><span>随本机进度自动更新</span></div>
+            <p style="font-size:17px;margin:0 0 8px"><b data-desk-next>尚未开始核对。</b></p>
+            <p class="small muted" style="margin:0 0 8px">本栏只提示下一步该做什么，不重复展示核对结果。</p>
+            <p style="margin:0"><a href="../model/workbench/">打开三维复原工作台 →</a>　<a href="../model/align/nursery/">前往苗圃标定页</a></p>
+          </div>
+          <div class="desk-two-col" id="desk-materials">
+            <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">当前核对记录</div><div class="panel-body">
+              <p>建筑结构记录：<span class="chip" data-flag-status="structure">待查</span></p>
+              <p>外墙分块记录：<span class="chip" data-flag-status="wall">待查</span></p>
+              <p>原门位置记录：<span class="chip" data-flag-status="q0">待查</span></p>
+              <p>当前状态：<b data-core-status>待确认</b></p>
+              <p class="small muted" style="margin-bottom:0">资料核对用于稳定走廊坐标的还原；现实中的门厅连接还须结合一楼走廊与苗圃场地的现场记录。</p>
+            </div></section>
+            <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">核查资料（A—F）</div><div class="panel-body">
+              <p>已入卷：<b data-desk-material-count>0/6</b></p>
+              <ul data-desk-materials><li class="muted">尚未归档核查资料。</li></ul>
+              <p class="small muted" style="margin-bottom:0">“已入卷”指已通过对应页面核对并点击存入核查资料；仅打开页面或阅读不计入完成。</p>
+            </div></section>
+          </div>
+          <div class="desk-two-col" id="desk-annex">
+            <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">补充资料存档</div><div class="panel-body">
+              <p>已存档：<b data-desk-annex-count>0/3</b></p>
+              <ul data-desk-annexes><li class="muted">尚未存档补充资料。</li></ul>
+              <p class="small muted" style="margin-bottom:0">补充资料需在对应原始页面核对后显式存入；未存档前不在此显示名称。</p>
+            </div></section>
+            <div id="desk-records"><section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">本机记录与回执</div><div class="panel-body">
+              <p>本机已保存的回执：<b data-record-count>0 条</b></p>
+              <ul data-desk-records><li class="muted">本机尚无处理回执。</li></ul>
+              <p class="small muted">“已保存”表示本机留存了处理回执；仅打开回执页不会生成记录。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+                <button class="btn primary" data-action="go-last">打开上次停留页面</button>
+                <button class="btn secondary" data-action="restore-snapshot">回退到最近一次记录</button>
+                <button class="btn secondary" data-action="export-save">导出查档记录 JSON</button>
+              </div>
+            </div></section></div>
+          </div>
+          <div id="desk-reviews"><section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">补充复核纪要</div><div class="panel-body"><ul data-desk-reviews><li class="muted">尚未生成复核纪要。</li></ul></div></section></div>
+          <div class="desk-two-col">
+            <div id="desk-help"><section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">数字含义与状态说明</div><div class="panel-body">
+              <ul>
+                <li><b>核对记录 0/3：</b>建筑结构、外墙分块、原门位置三项关键核对的完成数，需在对应核对页提交正确结果后才计入。</li>
+                <li><b>核查资料 0/6：</b>A—F 六份核查资料的入卷数；通过核对并显式存入后才计入。</li>
+                <li><b>补充资料存档 0/3：</b>三份附卷材料的存档数；只在原始页面核对并存入后计入。</li>
+                <li><b>本机回执 0 条：</b>本机已保存的处理回执数；未生成对应处理结果时不会增加。</li>
+                <li><b>已入卷 / 已查看：</b>“已入卷”表示已完成核对并存入核查资料；“已查看”只表示打开过页面，不算完成。</li>
+              </ul>
+            </div></section></div>
+            <div id="desk-cache"><section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">本机缓存与本地存档边界</div><div class="panel-body">
+              <p>查档记录、草稿、书签与搜索历史都只保存在当前浏览器的本地存储中，不会上传到服务器。清理浏览器缓存、更换设备或使用无痕模式，都可能使本机记录丢失；如需保留，可先导出查档记录 JSON。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn danger" data-action="clear-local">清理本机查档缓存</button>
+                <button class="btn secondary" data-action="go-last">打开上次停留页面</button>
+                <a href="../desk/bookmarks/">收藏与查档记录</a>
+              </div>
+            </div></section></div>
+          </div>
+          <div id="desk-settings"><section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">个人设置</div><div class="panel-body"><form id="nickname-form"><div class="input-row" style="display:flex;gap:8px"><input id="player-name-input" placeholder="填写查档称呼" style="padding:8px"><button class="btn primary" type="submit">保存称呼</button></div></form><p class="muted small" style="margin-bottom:0">右下角“☰ 记录”可查看最近访问、收藏页面和个人笔记；收藏与查档记录另见<a href="../desk/bookmarks/">收藏与查档记录页</a>。</p></div></section></div>
+        </div>
+      </div>
+      </div>
+    
+</main>
+<footer class="desk-foot">临大测绘查档工作台　·　本地记录只保存在当前浏览器，不会上传至服务器　·　本页访问 7361<br><a href="bookmarks/">查看收藏与查档记录</a>　·　<a href="../wall/">返回校园墙</a></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="./">临大测绘查档工作台</a><a href="bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../assets/js/runtime.js"></script>
+</body></html>

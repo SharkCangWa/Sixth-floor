@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="modern">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>后勤网上报修帮助 - 临雾大学</title><link rel="icon" href="../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../assets/css/common.css"><link rel="stylesheet" href="../../assets/css/modern.css"></head>
+<body data-route="hq/help/" data-era="modern" data-site="hq">
+<div class="hq-top"><div class="hq-wrap"><span>临雾大学后勤集团 · 综合服务门户</span><span class="hq-top-r"><a href="../public-board/">后勤公开栏</a>　|　<a href="./">报修帮助</a>　|　24 小时值班内线 6009</span></div></div>
+        <header class="hq-head"><div class="hq-wrap hq-row"><a class="hq-logo" href="../"><img class="hq-mark" src="../../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽"><span><b>后勤服务大厅</b><small>LOGISTICS SERVICE HALL · LINWU UNIVERSITY</small></span></a>
+        <nav class="hq-nav"><a href="../">大厅首页</a><a href="./">报修指南</a><a href="../workorder/">工单查询</a><a href="../annual-reviews/">年度复核</a><a href="../key-ledger/">场地管理</a><a href="../fieldbook/">外业手簿</a><a href="../public-board/">公开栏</a></nav></div></header>
+
+<main class="page-main site-hq">
+
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">工单编号与查询规则</div><div class="panel-body">
+        <p><b>1. 单号规则：</b>后勤工单完整编号格式为 <code>BX-创建日期（8位年月日）-当日受理流水（3位数字）</code>，即 <b>BX-年月日-流水</b>。例如 2026 年 4 月 3 日第 6 号工单写作 <code>BX-20260403-006</code>。注意：提醒单和关联原单各有自己的创建日期，不能把提醒单日期套到原单上。</p>
+        <p><b>2. 公开只读查询：</b>2016 年旧内网免登录报修页生成的历史工单，迁移后保留公开只读详情页（隐去电话与身份证字段）。无需统一身份认证即可查看原单正文和处理备注。</p>
+        <p><b>3. 为什么同终端重复报修会被拦截：</b>旧内网报修程序对“同一终端号 + 同一缓存位置”存在未结工单时，会提示“已有未结单据，请查询原单或追加备注”，防止同一故障被反复刷单。</p>
+        <p><b>4. 处理备注权限：</b>报修终端可查看本单处理备注；外勤与信息化员可在后台写入处理记录。若历史终端会话不能向工单文本字段回写内容，报修方只能通过其他方式表达现场状况。</p>
+      </div></section>
+      <section class="panel card-box" style="margin-bottom:14px"><div class="panel-title" style="font-weight:bold;font-size:16px;margin-bottom:10px;border-bottom:1px solid rgba(128,128,128,.2);padding-bottom:8px">查询入口</div><div class="panel-body"><a href="../../hq/workorder/">前往工单查询页</a> · <a href="../../hq/workorder/BX-20261016-104/">查看今晚的提醒单</a></div></section>
+</main>
+<footer class="hq-foot"><div class="hq-wrap"><div>临雾大学后勤集团 · 后勤服务大厅　地址：临雾市高教园区学府路 88 号　24 小时值班内线：6009</div><div>服务监督邮箱：hq@lwu.edu.cn　·　临ICP备06002371号　·　总访问量 03,421,878　·　本页访问 3631　·　最后更新 2026-10-16</div></div></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../desk/">临大测绘查档工作台</a><a href="../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../assets/js/runtime.js"></script>
+</body></html>

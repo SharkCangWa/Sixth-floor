@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="intranet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
+<title>旧内网终端接入 - LWVC-SURVEY</title><link rel="icon" href="../../assets/img/brand/favicon_lwu.ico"><link rel="stylesheet" href="../../assets/css/common.css"><link rel="stylesheet" href="../../assets/css/intranet.css"></head>
+<body data-route="intranet/gate/" data-era="intranet" data-site="intranet">
+<div class="fluoro-bar"></div><header class="intranet-head"><div class="in-site"><img class="in-emblem" src="../../assets/img/brand/lwu_emblem_primary.png" alt="临雾大学校徽">临雾大学教学与后勤内部信息服务</div><div class="in-sub">旧内网节点 LWVC-SURVEY　|　当前连接位置：<b>未登记走廊</b>　|　页面样式版本 2016.4</div></header>
+
+<main class="page-main site-intranet">
+
+      <div class="in-terminal card-box" style="max-width:900px;margin:18px auto;padding:20px">
+        <div class="muted small">TERMINAL: PAD-SURVEY-JC　NODE: LWVC-SURVEY　AUTH: LOCAL-CACHE（免登录）</div>
+        <h1>临雾大学测绘外业内网 · 现场接入页</h1>
+        <p>当前会话来源：<b>历史离线终端缓存镜像</b>。本机时钟显示 2016 内网样式，但外部处理备注同步记录包含 2026 年内容。</p>
+        <div class="notice warn"><b>异常状态：</b>本终端所在位置缓存为“苗圃西侧、近旧西门”，但传感器返回层高与光照强度超出平地地表范围。正在尝试映射最近的楼内节点——<b>一楼门厅</b>。</div>
+        <div class="corridor-preview"><img src="../../assets/img/corridor.jpg" alt="白色瓷砖与日光灯长走廊" style="width:100%;max-height:300px;object-fit:cover;border:1px solid #9bb"></div>
+        <div class="corridor-ascii" style="font-family:monospace;background:#071e15;color:#5df0a8;padding:12px;margin:12px 0;letter-spacing:2px">MODEL GREEN-MARK BUFFER: [ 门 · 不 · 在 · 原 · 来 · 的 · 坐 · 标 · 上 ]</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0">
+          <a href="../../intranet/floor/1/" class="btn primary">进入一楼门厅与走廊 →</a>
+          <a href="../../hq/workorder/BX-20161017-031/" class="btn secondary">查看本终端提交的报修原单 BX-20161017-031</a>
+        </div>
+        <p><button class="btn" id="lamp-test-btn" type="button">尝试关闭走廊照明回路</button> <span id="lamp-test-msg" class="small" style="margin-left:8px"></span></p>
+        <script>(function(){var b=document.getElementById('lamp-test-btn'),m=document.getElementById('lamp-test-msg');b.onclick=function(){var old=document.body.style.filter;document.body.style.filter='brightness(0.35)';m.textContent='照明回路短暂断电……正在自动恢复（回路不由本地配电箱供电）。';setTimeout(function(){document.body.style.filter='';m.textContent='灯又亮了：本地开关无法控制这条走廊灯。';},900);};})();</script>
+      </div>
+</main>
+<footer class="intranet-footer">临雾大学网络与教育技术中心　·　本页面来自旧内网缓存　·　<a href="./">返回一层入口</a>　·　<a href="../../hq/workorder/BX-20161017-031/">故障报修查询</a></footer>
+<div class="global-desk-bar"><span>本机查档入口</span><a href="../../desk/">临大测绘查档工作台</a><a href="../../desk/bookmarks/">收藏与查档记录</a></div>
+<div id="bookmark-root"></div>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="../../assets/js/runtime.js"></script>
+</body></html>
