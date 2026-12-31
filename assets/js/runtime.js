@@ -200,8 +200,11 @@ document.addEventListener('change',e=>{
   if(e.target.matches('#record-mode')){state.recordMode=e.target.value;state.draft=state.draft||{};state.draft.mode=e.target.value;save();}
 });
 document.addEventListener('input',e=>{if(e.target.matches('#coord-x,#coord-y')){state.draft=state.draft||{};if(document.getElementById('coord-x'))state.draft.x=document.getElementById('coord-x').value;if(document.getElementById('coord-y'))state.draft.y=document.getElementById('coord-y').value;save();drawMapCanvas();}});
+let lbList=[],lbIdx=0,lbLastFocus=null;
 document.addEventListener('click',e=>{const im=e.target.closest('img.zoomable');if(im){openLightbox(im);}});
-function openLightbox(im){document.getElementById('lightbox-img').src=im.src;document.getElementById('lightbox-img').alt=im.alt||'';document.getElementById('lightbox-caption').textContent=im.closest('figure')?.querySelector('figcaption')?.textContent||im.alt||'';document.getElementById('lightbox-modal').classList.remove('hidden');}
+function openLightbox(im){lbLastFocus=document.activeElement;lbList=Array.from(document.querySelectorAll('img.zoomable')).filter(x=>x.offsetParent!==null);lbIdx=Math.max(0,lbList.indexOf(im));showLightbox();document.getElementById('lightbox-modal').classList.remove('hidden');const cb=document.querySelector('#lightbox-modal .modal-close');if(cb)cb.focus();}
+function showLightbox(){const im=lbList[lbIdx];if(!im)return;document.getElementById('lightbox-img').src=im.src;document.getElementById('lightbox-img').alt=im.alt||'';const cap=im.closest('figure')?.querySelector('figcaption')?.textContent||im.nextElementSibling?.textContent||im.alt||'';document.getElementById('lightbox-caption').textContent=cap;const multi=lbList.length>1;document.querySelectorAll('.lightbox-nav').forEach(b=>{b.hidden=!multi;});}
+function stepLightbox(d){if(!lbList.length)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLightbox();}
 
 function canPersonal(){const mats=['A','B','C','D','E','F'].every(x=>state.materials.includes(x));const sides=['annex1','annex2','annex3'].every(x=>state.sides.includes(x));return mats&&sides;}
 function canEnterCore(){return !!(state.flags.structure&&state.flags.wall&&state.flags.q0);}
@@ -289,6 +292,7 @@ function refreshDynamicUI(){
   initDesk();
   initAlignResult();
   initRecordPage();
+  updateDisabledControls();
 }
 
 // Model canvas interactive renderer
@@ -437,7 +441,7 @@ function initSearch(){
   const home=document.getElementById('search-home');const tabs=document.getElementById('search-tabs');
   let recent=[];try{recent=JSON.parse(localStorage.getItem('lww_recent_q')||'[]');}catch(e){recent=[];}
   if(q){const ri=recent.indexOf(q);if(ri>=0)recent.splice(ri,1);recent.unshift(q);if(recent.length>6)recent.length=6;try{localStorage.setItem('lww_recent_q',JSON.stringify(recent));}catch(e){}}
-  const rh=document.getElementById('recent-searches');if(rh){rh.innerHTML=recent.length?'最近搜索过：'+recent.map(x=>'<a href="?q='+encodeURIComponent(x)+'">'+esc(x)+'</a>').join('　'):'<span class="muted">还没有搜索记录，搜过的词会记在这里（只存在本机）。</span>';}
+  const rh=document.getElementById('recent-searches');if(rh){rh.innerHTML=recent.length?'最近搜索过：'+recent.map(x=>'<a href="?q='+encodeURIComponent(x)+'">'+esc(x)+'</a>').join('　')+'　<button type="button" class="link-btn" data-action="clear-recent-q">清空历史</button>':'<span class="muted">还没有搜索记录，搜过的词会记在这里（只存在本机）。</span>';}
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean);let rows=[];
   if(terms.length){rows=data.map(item=>{let score=0;const hay=(item.title+' '+item.text).toLowerCase();for(const t of terms){if(item.title.toLowerCase().includes(t))score+=10;if(hay.includes(t))score+=4;}return {item,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.item.rank-b.item.rank).map(x=>x.item);}
   const cnt=document.getElementById('search-count');if(cnt)cnt.textContent=terms.length?`“${q}”共找到 ${rows.length} 条相关结果（含历史归档与公开资料摘要）`:'输入关键词开始搜索，例如：苗圃、报修、图幅、补飞、航摄。';
@@ -470,11 +474,100 @@ document.addEventListener('DOMContentLoaded',async()=>{
   await initRecordReceipts();
   await initReviewResult();
   initGateResume();
-  refreshDynamicUI();initSearch();initNightBar();drawMapCanvas();initAlignDraft();
+  refreshDynamicUI();initSearch();initNightBar();drawMapCanvas();initAlignDraft();initExtraUI();
   document.querySelectorAll('[data-fill-player]').forEach(el=>el.textContent=state.playerName);
   const np=document.getElementById('player-name-input');if(np){np.value=state.playerName==='同学'?'':state.playerName;np.addEventListener('change',()=>{state.playerName=np.value.trim()||'同学';save();toast('称呼已更新');});}
   const nameForm=document.getElementById('nickname-form');if(nameForm)nameForm.addEventListener('submit',e=>{e.preventDefault();state.playerName=document.getElementById('player-name-input').value.trim()||'同学';save();toast('已更新称呼');document.querySelectorAll('[data-fill-player]').forEach(el=>el.textContent=state.playerName);});
   document.querySelectorAll('[data-thread-id]').forEach(el=>{if(state.readThreads.includes(el.dataset.threadId))el.classList.add('is-read');});
+});
+
+// ===== v1.6.3 全站交互规范化 =====
+const A11Y_KEY='lww_a11y_mode', ELDER_KEY='lww_elder_mode';
+function readLocalFlag(k){try{return localStorage.getItem(k)==='1';}catch(e){return false;}}
+function writeLocalFlag(k,on){try{localStorage.setItem(k,on?'1':'0');}catch(e){}}
+function updateDisabledControls(){
+  document.querySelectorAll('[data-action="go-last"]').forEach(b=>{const ok=!!(state.lastPage&&state.lastPage.route!==currentRouteKey());b.disabled=!ok;b.setAttribute('aria-disabled',String(!ok));b.title=ok?('回到：'+state.lastPage.title):'本机暂无上次停留页面';});
+  document.querySelectorAll('[data-action="restore-snapshot"]').forEach(b=>{const ok=!!(state.snapshots&&state.snapshots.length);b.disabled=!ok;b.setAttribute('aria-disabled',String(!ok));b.title=ok?'回退到最近一次本机自动快照':'本机暂无自动快照';});
+}
+function updateModeButtons(){
+  const aOn=document.body.classList.contains('a11y-mode'), eOn=document.body.classList.contains('elder-mode');
+  document.querySelectorAll('[data-action="toggle-a11y"]').forEach(b=>{b.textContent=aOn?'退出无障碍':'无障碍浏览';b.setAttribute('aria-pressed',aOn?'true':'false');});
+  document.querySelectorAll('[data-action="toggle-elder"]').forEach(b=>{b.textContent=eOn?'退出长辈版':'长辈版';b.setAttribute('aria-pressed',eOn?'true':'false');});
+}
+function applyStoredModes(){document.body.classList.toggle('a11y-mode',readLocalFlag(A11Y_KEY));document.body.classList.toggle('elder-mode',readLocalFlag(ELDER_KEY));updateModeButtons();}
+function closeAllModals(){document.querySelectorAll('.modal-backdrop').forEach(m=>m.classList.add('hidden'));const bm=document.getElementById('bm-panel');if(bm)bm.classList.add('bm-hidden');document.querySelectorAll('.gov-nav-item.open').forEach(x=>{x.classList.remove('open');const b=x.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','false');});}
+function updateBackTop(){const b=document.getElementById('back-to-top');if(b)b.classList.toggle('hidden',window.scrollY<600);}
+function applyWallFilter(val){
+  const buttons=Array.from(document.querySelectorAll('[data-wall-cat]'));if(!buttons.length)return;
+  if(!buttons.some(b=>b.dataset.wallCat===val))val='all';
+  buttons.forEach(b=>{const on=b.dataset.wallCat===val;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  let shown=0;
+  document.querySelectorAll('[data-wall-feed] .wall-post').forEach(c=>{const cats=(c.dataset.cats||'').split(',');const ok=val==='all'||cats.includes(val);c.classList.toggle('hidden',!ok);if(ok)shown++;});
+  const empty=document.querySelector('[data-wall-empty]');if(empty)empty.classList.toggle('hidden',shown>0);
+}
+function applyMapKey(key){
+  const valid=Array.from(document.querySelectorAll('[data-map-info]')).some(c=>c.dataset.mapInfo===key);if(!valid)return;
+  document.querySelectorAll('[data-map-key]').forEach(el=>{const on=el.dataset.mapKey===key;el.classList.toggle('active',on);if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',on?'true':'false');});
+  document.querySelectorAll('[data-map-info]').forEach(c=>c.classList.toggle('active',c.dataset.mapInfo===key));
+}
+function initExtraUI(){
+  applyStoredModes();updateDisabledControls();updateBackTop();
+  window.addEventListener('scroll',updateBackTop,{passive:true});
+  if(currentRouteKey()==='wall/'){
+    let cat='all';try{cat=new URLSearchParams(location.search).get('cat')||'all';}catch(e){}
+    applyWallFilter(cat);
+  }
+  const bt=document.getElementById('back-to-top');if(bt&&!bt.dataset.bound){bt.dataset.bound='1';bt.addEventListener('click',()=>{try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});}
+}
+document.addEventListener('click',e=>{
+  const fa=e.target.closest('[data-filter-btn]');
+  if(fa){
+    const group=fa.dataset.filterBtn,val=fa.dataset.filterValue;
+    Array.from(document.querySelectorAll('[data-filter-btn]')).filter(b=>b.dataset.filterBtn===group).forEach(b=>{const on=b.dataset.filterValue===val;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    if(group==='news-2026'){
+      document.querySelectorAll('[data-news-panel]').forEach(p=>p.classList.toggle('hidden',val!=='all'&&p.dataset.newsPanel!==val));
+      const grid=document.querySelector('[data-news-grid]');if(grid)grid.classList.toggle('news-media-only',val==='media');
+      return;
+    }
+    let shown=0;
+    document.querySelectorAll('[data-filter-item]').forEach(li=>{if(li.dataset.filterItem!==group)return;const ok=val==='all'||li.dataset.cat===val;li.style.display=ok?'':'none';if(ok)shown++;});
+    const empty=document.querySelector('[data-filter-empty="'+group+'"]');if(empty)empty.classList.toggle('hidden',shown>0);
+    return;
+  }
+  const wc=e.target.closest('[data-wall-cat]');
+  if(wc){const val=wc.dataset.wallCat;applyWallFilter(val);try{history.replaceState(null,'',val==='all'?location.pathname:location.pathname+'?cat='+encodeURIComponent(val));}catch(err){}return;}
+  const mk=e.target.closest('[data-map-key]');
+  if(mk){applyMapKey(mk.dataset.mapKey);return;}
+  const sb=e.target.closest('[data-school-name]');
+  if(sb){const name=sb.dataset.schoolName,org=sb.dataset.schoolOrg||'';const body=document.getElementById('generic-modal-body');const modal=document.getElementById('generic-modal');if(body&&modal){body.innerHTML='<h3>'+esc(name)+'</h3><p>该院部独立站点正在迁移中，暂未开放单独网站。</p><p class="muted">可先在 <a href="'+esc(org)+'">机构设置</a> 查看学校院部与部门信息。</p><button type="button" class="btn" data-action="close-modal">关闭</button>';modal.classList.remove('hidden');}return;}
+  const nt=e.target.closest('[data-nav-toggle]');
+  if(nt){const item=nt.closest('.gov-nav-item');if(!item)return;const willOpen=!item.classList.contains('open');document.querySelectorAll('.gov-nav-item.open').forEach(x=>{if(x!==item){x.classList.remove('open');const b=x.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','false');}});item.classList.toggle('open',willOpen);nt.setAttribute('aria-expanded',willOpen?'true':'false');return;}
+  if(e.target.classList.contains('modal-backdrop')){closeAllModals();return;}
+  const btn=e.target.closest('button[data-action]');
+  if(btn){
+    const act=btn.dataset.action;
+    if(act==='toggle-a11y'){const on=!document.body.classList.contains('a11y-mode');document.body.classList.toggle('a11y-mode',on);writeLocalFlag(A11Y_KEY,on);updateModeButtons();toast(on?'已开启无障碍浏览':'已关闭无障碍浏览');return;}
+    if(act==='toggle-elder'){const on=!document.body.classList.contains('elder-mode');document.body.classList.toggle('elder-mode',on);writeLocalFlag(ELDER_KEY,on);updateModeButtons();toast(on?'已开启长辈版':'已关闭长辈版');return;}
+    if(act==='clear-recent-q'){try{localStorage.removeItem('lww_recent_q');}catch(err){}const rh=document.getElementById('recent-searches');if(rh)rh.innerHTML='<span class="muted">搜索记录已清空（只保存在本机）。</span>';toast('已清空搜索历史');return;}
+    if(act==='lightbox-prev'){stepLightbox(-1);return;}
+    if(act==='lightbox-next'){stepLightbox(1);return;}
+    if(act==='close-modal'){if(!document.getElementById('lightbox-modal').classList.contains('hidden')&&lbLastFocus&&lbLastFocus.focus){try{lbLastFocus.focus();}catch(err){}}return;}
+  }
+});
+document.addEventListener('keydown',e=>{
+  const lb=document.getElementById('lightbox-modal');
+  if(e.key==='Escape'){
+    if(lb&&!lb.classList.contains('hidden')){closeAllModals();if(lbLastFocus&&lbLastFocus.focus){try{lbLastFocus.focus();}catch(err){}}}
+    else{closeAllModals();}
+    return;
+  }
+  if(lb&&!lb.classList.contains('hidden')){
+    if(e.key==='ArrowLeft'){e.preventDefault();stepLightbox(-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();stepLightbox(1);}
+  }
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.gov-nav-item')&&!e.target.closest('[data-nav-toggle]')){document.querySelectorAll('.gov-nav-item.open').forEach(x=>{x.classList.remove('open');const b=x.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','false');});}
 });
 window.__lww={getState:()=>JSON.parse(JSON.stringify(state)),clear:()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('lww_recent_q');}catch(e){}state=structuredClone(coreDefaults);save();location.reload();}};
 })();

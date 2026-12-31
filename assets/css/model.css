@@ -50,3 +50,7 @@ input[type=radio]{margin-right:6px}
 .model-panel-b .simple-list li{display:flex;justify-content:space-between;gap:8px}
 @media(max-width:900px){.model-kpis{grid-template-columns:repeat(2,1fr)}.model-home-grid{grid-template-columns:1fr}}
 
+
+a.model-brand{text-decoration:none;color:#fff}a.model-brand:hover{text-decoration:none;color:#fff}
+
+@media(max-width:700px){.section-head{flex-wrap:wrap;align-items:flex-start}.section-head .bbs-stats-line{flex:1 1 100%;white-space:normal;line-height:1.7}}

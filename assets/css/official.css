@@ -62,3 +62,38 @@ body[data-route^="xxgk/"] .gov-foot-links{color:#f0d9d9}
 @media(max-width:900px){.action-grid{grid-template-columns:repeat(2,1fr)}.portal-slides{height:250px}.portal-quick{grid-template-columns:repeat(4,1fr)}.gov-topic-grid{grid-template-columns:repeat(2,1fr)}.gov-school-grid{grid-template-columns:repeat(3,1fr)}.gov-scenery{grid-template-columns:1fr 1fr}.info-portal-grid,.college-top-grid{grid-template-columns:1fr}.major-grid{grid-template-columns:1fr}}
 @media(max-width:580px){.portal-slides{height:205px}.portal-slide .caption b{font-size:16px}.portal-quick{grid-template-columns:repeat(2,1fr)}.gov-topic-grid{grid-template-columns:1fr}.gov-school-grid{grid-template-columns:repeat(2,1fr)}.gov-scenery{grid-template-columns:1fr}.news-lead,.college-lead{grid-template-columns:1fr}.news-lead img,.college-lead img{height:160px}.faculty-mini{grid-template-columns:1fr}.gov-dept-table{font-size:12px}.doc-acc-body{padding-left:14px}}
 
+
+.gov-util .util-btn{color:#eaf5ff}.gov-util .util-btn:hover{color:#fff}
+.gov-nav-item{position:relative;display:inline-flex;align-items:center}
+.gov-nav .gov-nav-item>a{padding-right:8px}
+.gov-nav .nav-caret{border:0;background:transparent;color:#fff;padding:8px 12px 8px 0;display:inline-flex;align-items:center;cursor:pointer}
+.nav-caret .ui-icon{width:14px;height:14px}
+.nav-sub{position:absolute;top:100%;left:0;min-width:215px;background:#0b3d6b;border-top:3px solid #f0b429;box-shadow:0 8px 22px rgba(0,0,0,.24);display:none;flex-direction:column;z-index:90;padding:4px 0}
+.gov-nav-item:hover>.nav-sub,.gov-nav-item:focus-within>.nav-sub,.gov-nav-item.open>.nav-sub{display:flex}
+.gov-nav .nav-sub a{padding:9px 16px;font-size:14px;color:#fff;white-space:nowrap}
+.gov-nav .nav-sub a:hover{background:#15588f}
+.gov-school-grid button.gov-school-item{display:block;padding:9px 8px;border:1px solid #e0e8ef;border-radius:5px;background:#f8fbfd;text-align:center;font-size:13px;color:#456377;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;width:100%}
+.gov-school-grid button.gov-school-item:hover{color:#0f4c81;border-color:#aac6db;background:#eef6fc}
+.doc-acc summary:before{content:none}
+.doc-acc summary .acc-ico{width:16px;height:16px;color:#8b6b3f;transition:transform .15s ease}
+.doc-acc[open] summary .acc-ico{transform:rotate(180deg)}
+.map-stage{position:relative;line-height:0;border:1px solid #d8e2ea;border-radius:4px;overflow:hidden}
+.map-stage img{display:block;width:100%;height:auto}
+.map-hotspot{position:absolute;border:2px solid transparent;background:transparent;border-radius:8px;padding:0;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.map-hotspot:hover,.map-hotspot.active{border-color:#d99b18;background:rgba(217,155,24,.16);box-shadow:0 0 0 2px rgba(217,155,24,.28)}
+.map-hot-nursery{left:50.54%;top:20.81%;width:35.39%;height:49.38%}
+.map-hot-gate{left:50.54%;top:45.52%;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%}
+.map-hot-p0{left:55.85%;top:45.52%;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%}
+.map-legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.map-legend-bar button{border:1px solid #cfdae4;background:#f7fafc;color:#35566f;border-radius:16px;padding:6px 13px;font-size:13px;cursor:pointer}
+.map-legend-bar button.active{background:#1f6b47;color:#fff;border-color:#1f6b47}
+.map-info-card{display:none;padding:12px 14px;border:1px solid #d5dfe8;border-left:4px solid #3d8a56;background:#f7fbf8;border-radius:5px;font-size:14px;line-height:1.8}
+.map-info-card.active{display:block}
+.gov-grid.news-media-only{grid-template-columns:1fr}
+@media(max-width:820px){
+.gov-nav-item{display:flex;flex-wrap:wrap;width:100%;align-items:center}
+.gov-nav-item>a{flex:1}
+.gov-nav .nav-caret{padding:8px 14px}
+.nav-sub{position:static;display:none;min-width:100%;width:100%;border-top:0;background:#09345c;box-shadow:none}
+.gov-nav-item.open>.nav-sub{display:flex}
+}

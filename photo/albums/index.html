@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="">
 <title>相册列表 - 光影临大</title><link rel="icon" href="../../assets/img/favicon.ico"><link rel="stylesheet" href="../../assets/css/common.css"><link rel="stylesheet" href="../../assets/css/modern.css"></head>
 <body data-route="photo/albums/" data-era="modern" data-site="photo">
-<div class="photo-head"><div class="photo-inner"><a class="photo-logo" href="../">光影临大 <span>校园摄影社 · 相册空间</span></a><nav><a href="./">相册列表</a><a href="../rules/">上传与口令说明</a><a href="../../bbs/forum/15/">社团讨论</a></nav></div></div>
+<div class="photo-head"><div class="photo-inner"><a class="photo-logo" href="../">光影临大 <span>校园摄影社 · 相册空间</span></a><nav><a href="./">相册列表</a><a href="../rules/">上传与口令说明</a><a href="../club-news/">社团动态</a></nav></div></div>
 
 <main class="page-main site-photo">
 
@@ -15,8 +15,9 @@
 <footer class="photo-footer">临雾大学光影摄影社 · 学生社团非官方站点　Copyright © 2014–2026　最佳浏览分辨率 1280×720　·　社团邮箱：photo@lwu.edu.cn　·　本页访问：4795</footer>
 <div class="global-desk-bar"><span>本机查档入口</span><a href="../../desk/">临大测绘查档工作台</a><a href="../../desk/bookmarks/">收藏与查档记录</a></div>
 <div id="bookmark-root"></div>
-<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><img id="lightbox-img" alt=""><div id="lightbox-caption"></div></div></div>
-<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button><div id="generic-modal-body"></div></div></div>
+<button type="button" id="back-to-top" class="back-top hidden" aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg><span>顶部</span></button>
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="图片查看"><div class="lightbox-card"><button class="modal-close" data-action="close-modal" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="lightbox-nav lightbox-prev" data-action="lightbox-prev" aria-label="上一张"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><img id="lightbox-img" alt=""><button type="button" class="lightbox-nav lightbox-next" data-action="lightbox-next" aria-label="下一张"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button><div id="lightbox-caption"></div></div></div>
+<div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="操作确认"><div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="generic-modal-body"></div></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script src="../../assets/js/runtime.js"></script>
 </body></html>
