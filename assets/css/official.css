@@ -97,3 +97,89 @@ body[data-route^="xxgk/"] .gov-foot-links{color:#f0d9d9}
 .nav-sub{position:static;display:none;min-width:100%;width:100%;border-top:0;background:#09345c;box-shadow:none}
 .gov-nav-item.open>.nav-sub{display:flex}
 }
+
+
+/* ===== v1.6.4 无障碍浏览与长辈版实效样式 ===== */
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]){--a11y-fs:18px;--a11y-lh:1.95;--a11y-nav:17px}
+:is(body.a11y-mode.a11y-scale-large[data-site="official"],body.a11y-mode.a11y-scale-large[data-site="gov"],body.a11y-mode.a11y-scale-large[data-site="chxy"]){--a11y-fs:20px;--a11y-lh:2.0;--a11y-nav:18px}
+:is(body.a11y-mode.a11y-scale-xlarge[data-site="official"],body.a11y-mode.a11y-scale-xlarge[data-site="gov"],body.a11y-mode.a11y-scale-xlarge[data-site="chxy"]){--a11y-fs:23px;--a11y-lh:2.05;--a11y-nav:19px}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) a{text-decoration:underline!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,blockquote,figcaption,label,.small,.muted){font-size:var(--a11y-fs)!important;line-height:var(--a11y-lh)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main :is(.gov-list a,.gov-panel-b a,.info-side-card a,.doc-acc-body a,.apply-steps li,.college-lab-list li,.faculty-mini a,.major-card a,.action-card,.portal-quick a,.gov-quick a,.icon-tile,.gov-school-grid a){font-size:var(--a11y-fs)!important;line-height:var(--a11y-lh)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main h1{font-size:calc(var(--a11y-fs)*1.8)!important;line-height:1.4!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main h2{font-size:calc(var(--a11y-fs)*1.45)!important;line-height:1.45!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main h3{font-size:calc(var(--a11y-fs)*1.2)!important;line-height:1.5!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-panel-h{font-size:calc(var(--a11y-fs)*1.02)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-panel-h a{font-size:calc(var(--a11y-fs) - 3px)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-foot{font-size:calc(var(--a11y-fs) - 3px)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-nav a,:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-nav .nav-caret{font-size:var(--a11y-nav)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .gov-nav .nav-caret .ui-icon{width:18px;height:18px}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main :is(input,select,textarea,button){font-size:calc(var(--a11y-fs) - 1px)!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main button{min-height:42px}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) :focus-visible{outline:3px solid #f0b429!important;outline-offset:2px!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main .icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:is(body.a11y-mode.a11y-scale-large[data-site="official"],body.a11y-mode.a11y-scale-large[data-site="gov"],body.a11y-mode.a11y-scale-large[data-site="chxy"]) .page-main :is(.gov-quick,.icon-grid),:is(body.a11y-mode.a11y-scale-xlarge[data-site="official"],body.a11y-mode.a11y-scale-xlarge[data-site="gov"],body.a11y-mode.a11y-scale-xlarge[data-site="chxy"]) .page-main :is(.gov-quick,.icon-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:is(body.a11y-mode.a11y-scale-xlarge[data-site="official"],body.a11y-mode.a11y-scale-xlarge[data-site="gov"],body.a11y-mode.a11y-scale-xlarge[data-site="chxy"]) .page-main .portal-quick{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"]) .page-main :is(.portal-quick,.gov-quick,.icon-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+:is(body[data-site="official"],body[data-site="gov"],body[data-site="chxy"]) .gov-util a,:is(body[data-site="official"],body[data-site="gov"],body[data-site="chxy"]) .gov-util .util-btn{white-space:nowrap}
+body.a11y-mode[data-site="official"] .gov-top,body.a11y-mode[data-site="gov"] .gov-top{background:#062846!important}
+body.a11y-mode[data-site="official"] .gov-foot,body.a11y-mode[data-site="gov"] .gov-foot,body.a11y-mode[data-site="chxy"] .gov-foot{background:#062846!important}
+
+/* 高对比模式：白底黑字、深色页头、粗边框与高对比链接 */
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]){background:#fff!important;color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main{background:transparent!important;color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,figcaption,label,.small,.muted,.meta-row span){color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main a{color:#003a8c!important;text-decoration:underline!important;font-weight:600}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) :is(.gov-top,.gov-nav,.gov-foot){background:#001f3f!important;color:#fff!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) :is(.gov-top,.gov-nav,.gov-foot) a{color:#fff!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main :is(.gov-panel,.info-side-card,.doc-acc,.major-card,.faculty-mini a,.action-card,.news-lead,.college-lead,.gov-school-grid a,.gov-quick a,.icon-tile,.map-info-card,.filter-bar button,.gov-topic,.action-card){background:#fff!important;border-color:#222!important;box-shadow:none!important;color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .gov-panel-h{background:#e6ebef!important;color:#000!important;border-bottom:2px solid #000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .doc-acc summary{background:#e6ebef!important;color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main :is(td,th){border-color:#333!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main th{background:#e6e6e6!important;color:#000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .page-main :is(input,select,textarea){background:#fff!important;color:#000!important;border:2px solid #000!important}
+:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .filter-bar button.active,:is(body.a11y-contrast[data-site="official"],body.a11y-contrast[data-site="gov"],body.a11y-contrast[data-site="chxy"]) .map-legend-bar button.active{background:#000!important;color:#fff!important;border-color:#000!important}
+
+/* 放大字号后防止两栏网格子项被表格最小内容宽度撑开 */
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"],body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(.gov-grid,.gov-grid3,.info-portal-grid,.college-top-grid,.news-lead,.college-lead)>*{min-width:0!important}
+:is(body.a11y-mode[data-site="official"],body.a11y-mode[data-site="gov"],body.a11y-mode[data-site="chxy"],body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(.gov-panel,.table-wrap){max-width:100%!important}
+
+/* 减弱动效 */
+:is(body.a11y-reduce-motion[data-site="official"],body.a11y-reduce-motion[data-site="gov"],body.a11y-reduce-motion[data-site="chxy"]) *,:is(body.a11y-reduce-motion[data-site="official"],body.a11y-reduce-motion[data-site="gov"],body.a11y-reduce-motion[data-site="chxy"]) *::before,:is(body.a11y-reduce-motion[data-site="official"],body.a11y-reduce-motion[data-site="gov"],body.a11y-reduce-motion[data-site="chxy"]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* 长辈版：大字、加大点击区、单栏简化 */
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main{max-width:1040px!important;padding-left:22px!important;padding-right:22px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) a{text-decoration:underline!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,blockquote,figcaption,label,.small,.muted){font-size:19px!important;line-height:2.0!important;color:#111!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(.gov-list a,.gov-panel-b a,.info-side-card a,.doc-acc-body a,.apply-steps li,.college-lab-list li,.faculty-mini a,.faculty-mini b,.faculty-mini span,.major-card a,.major-card b,.major-card span,.action-card b,.action-card em,.gov-school-grid a,.portal-quick a,.gov-quick a,.icon-tile){font-size:19px!important;line-height:1.6!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main h1{font-size:38px!important;line-height:1.35!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main h2{font-size:28px!important;line-height:1.4!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main h3{font-size:23px!important;line-height:1.45!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-panel-h{font-size:22px!important;padding:13px 18px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-panel-h a{font-size:16px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-foot{font-size:15px!important;line-height:1.9!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-nav a,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-nav .nav-caret{font-size:18px!important;padding:12px 15px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-top{font-size:16px!important;padding:6px 0!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-util a,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-util .util-btn{font-size:16px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(button,.btn,.btn-blue,input[type="submit"],input[type="button"]){font-size:18px!important;min-height:44px!important;padding:9px 15px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main :is(input,select,textarea){font-size:18px!important;min-height:46px!important;padding:9px 11px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .filter-bar button,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .map-legend-bar button{font-size:17px!important;min-height:44px!important;padding:8px 16px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-grid3,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .info-portal-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .college-top-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .news-lead,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .college-lead,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-topic-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-scenery{grid-template-columns:1fr!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-quick,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-quick,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .icon-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-stat,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-school-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .action-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .major-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .faculty-mini{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-slides{height:260px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-slide .caption b{font-size:26px!important;line-height:1.4!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-slide .caption span{font-size:15px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main a{color:#0645ad!important}
+@media(max-width:700px){
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .page-main{padding-left:12px!important;padding-right:12px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-quick,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-quick,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .icon-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-stat,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-school-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .action-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .major-grid,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .faculty-mini{grid-template-columns:1fr!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-nav a,:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .gov-nav .nav-caret{font-size:17px!important;padding:10px 11px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-slides{height:205px!important}
+:is(body.elder-mode[data-site="official"],body.elder-mode[data-site="chxy"]) .portal-slide .caption b{font-size:20px!important}
+}
+/* 组合模式：字号取无障碍档位与长辈版的较大值，高对比仍保持纯黑正文 */
+:is(body.elder-mode.a11y-mode.a11y-scale-large[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-large[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,blockquote,figcaption,label,.small,.muted,.gov-list a,.gov-panel-b a,.info-side-card a,.doc-acc-body a,.apply-steps li,.college-lab-list li,.faculty-mini a,.major-card a,.action-card,.portal-quick a,.gov-quick a,.icon-tile,.gov-school-grid a){font-size:20px!important;line-height:2.0!important}
+:is(body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,blockquote,figcaption,label,.small,.muted,.gov-list a,.gov-panel-b a,.info-side-card a,.doc-acc-body a,.apply-steps li,.college-lab-list li,.faculty-mini a,.major-card a,.action-card,.portal-quick a,.gov-quick a,.icon-tile,.gov-school-grid a){font-size:23px!important;line-height:2.05!important}
+:is(body.elder-mode.a11y-mode.a11y-scale-large[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-large[data-site="chxy"]) .gov-nav a,:is(body.elder-mode.a11y-mode.a11y-scale-large[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-large[data-site="chxy"]) .gov-nav .nav-caret{font-size:18px!important}
+:is(body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="chxy"]) .gov-nav a,:is(body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="official"],body.elder-mode.a11y-mode.a11y-scale-xlarge[data-site="chxy"]) .gov-nav .nav-caret{font-size:19px!important}
+:is(body.elder-mode.a11y-contrast[data-site="official"],body.elder-mode.a11y-contrast[data-site="chxy"]) .page-main :is(p,li,td,th,dd,dt,figcaption,label,.small,.muted){color:#000!important}
